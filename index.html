@@ -208,7 +208,7 @@ body{margin:0;background:#FFFFFF}
 <table class="t" style="width: auto; min-width: 520px">
 <tbody>
 <tr><th>Étudiant</th><td>Étudiant Fictif 1</td><th>État</th><td><span class="ok">Terminé</span> le 05/12/2026 à 13:54</td></tr>
-<tr><th>Tuteur académique</th><td>Tuteur Fictif A</td><th>Liste de questions</th><td>v3</td></tr>
+<tr><th>Tuteur académique</th><td>Tuteur Fictif A</td><th>Liste de questions</th><td>v3.1</td></tr>
 <tr><th>Modèle</th><td>ministral-3:14b</td><th>Traitement</th><td>9 appels, 2 min 05</td></tr>
 </tbody>
 </table>
@@ -216,27 +216,28 @@ body{margin:0;background:#FFFFFF}
 <section class="box" style="flex: 1 1 190px; max-width: 220px">
 <h2>Thèmes</h2>
 <ul style="list-style: none; margin: 0; padding: 4px 0; font-size: 13.5px">
-<li style="background: #E3E7EB; font-weight: 600; padding: 6px 10px">Identification (10)</li>
+<li style="background: #E3E7EB; font-weight: 600; padding: 6px 10px">Identification (11)</li>
 <li style="padding: 6px 10px"><a href="#structure">Structure</a> <span class="m">(10)</span></li>
 <li style="padding: 6px 10px"><a href="#organisation">Organisation</a> <span class="m">(6)</span></li>
 <li style="padding: 6px 10px"><a href="#métier">Métier</a> <span class="m">(7)</span></li>
 <li style="padding: 6px 10px"><a href="#travail">Travail</a> <span class="m">(13)</span></li>
-<li style="padding: 6px 10px"><a href="#technique">Technique</a> <span class="m">(9)</span></li>
+<li style="padding: 6px 10px"><a href="#technique">Technique</a> <span class="m">(13)</span></li>
 <li style="padding: 6px 10px"><a href="#recherche">Recherche</a> <span class="m">(6)</span></li>
-<li style="padding: 6px 10px"><a href="#résultats">Résultats</a> <span class="m">(6)</span></li>
+<li style="padding: 6px 10px"><a href="#résultats">Résultats</a> <span class="m">(7)</span></li>
 <li style="padding: 6px 10px"><a href="#compétences">Compétences</a> <span class="m">(6)</span></li>
 </ul>
 </section>
 <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 16px">Identification</h2>
-<div class="m" style="font-size: 12.5px">Origine : <em>modèle</em> = lu dans le rapport ; <em>calculé</em> = déduit par le code ; <em>corrigé</em> = modifié à la main.</div>
+<div class="m" style="font-size: 12.5px">Origine : <em>modèle</em> = lu dans le rapport ; <em>calculé</em> = déduit par le code ; <em>corrigé</em> = modifié à la main. Entre guillemets : la phrase du rapport qui justifie un choix dans une liste.</div>
 <div style="overflow-x: auto">
 <table class="t" style="min-width: 640px">
 <thead><tr><th style="width: 150px">Question</th><th>Réponse</th><th>Origine</th><th>Page(s)</th><th></th></tr></thead>
 <tbody>
 <tr><td class="m">Nom et prénom</td><td>Étudiant Fictif 1</td><td>modèle</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
 <tr><td class="m">Tuteur académique</td><td>Tuteur Fictif A</td><td>modèle</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
-<tr><td class="m">Type de stage</td><td>5A <span class="m" style="font-size: 12.5px">(mention « stage de fin d’études »)</span></td><td>calculé</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Année d’études</td><td>5A <span class="m" style="font-size: 12.5px">(mention « stage de fin d’études »)</span></td><td>calculé</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Alternance</td><td>non <span class="m" style="font-size: 12.5px">« [phrase du rapport] »</span></td><td>modèle</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
 <tr><td class="m">Dates du stage</td><td>du 13/04/2026 au 12/08/2026</td><td>modèle</td><td class="m">5</td><td><a href="#modifier">Modifier</a></td></tr>
 <tr><td class="m">Durée</td><td>17,3 semaines</td><td>calculé</td><td class="m">–</td><td><a href="#modifier">Modifier</a></td></tr>
 <tr><td style="background: #FFF8DC" class="m">Année universitaire</td><td style="background: #FFF8DC">2025-2026 <span class="m" style="font-size: 12.5px">(corrigé par Tuteur Fictif A le 05/12/2026 ; le modèle avait répondu 2026-2027)</span></td><td style="background: #FFF8DC"><strong>corrigé</strong></td><td style="background: #FFF8DC" class="m">1</td><td style="background: #FFF8DC"><a href="#modifier">Modifier</a></td></tr>
@@ -295,7 +296,7 @@ body{margin:0;background:#FFFFFF}
 <button type="button" class="b">Filtrer</button> <a href="#tableau">Réinitialiser</a>
 </div>
 </section>
-<div class="m" style="font-size: 12.5px">Colonnes affichées : 9 sur 73 (<a href="#colonnes">choisir</a>)</div>
+<div class="m" style="font-size: 12.5px">Colonnes affichées : 9 sur 79 (<a href="#colonnes">choisir</a>)</div>
 <div style="overflow-x: auto">
 <table class="t" style="min-width: 980px">
 <thead><tr><th>Fichier</th><th>Étudiant</th><th>Tuteur académique</th><th>Type</th><th>Durée (sem.)</th><th>Entreprise</th><th>Taille</th><th>Secteur</th><th>Langage principal</th></tr></thead>
@@ -336,14 +337,14 @@ body{margin:0;background:#FFFFFF}
 <p class="m" style="margin: 0">Questions posées au modèle, regroupées par thème (un appel au modèle par thème). Une nouvelle version ne change pas les réponses déjà obtenues ; les rapports peuvent ensuite être relancés avec elle.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 12px; background: #F8F9FA; border: 1px solid #DDE1E5">
-<div>Version en usage : <strong>v3</strong> (73 questions, 9 thèmes) – <span style="color: #8A5300">pas encore validée</span></div>
+<div>Version en usage : <strong>v3.1</strong> (69 questions, 79 champs, 9 thèmes) – <span style="color: #8A5300">pas encore validée</span></div>
 <div style="flex: 1"></div>
-<label for="questions-ver" style="font-size: 13px">Version</label> <select id="questions-ver"><option>v3</option></select>
+<label for="questions-ver" style="font-size: 13px">Version</label> <select id="questions-ver"><option>v3.1</option><option>v3</option></select>
 <button type="button" class="b">Nouvelle version…</button>
 </div>
 <div>
 <details open style="border: 1px solid #CDD2D7">
-<summary style="padding: 7px 10px; cursor: pointer; background: #EEF0F2; font-weight: 600">Identification <span class="m" style="font-weight: 400">(10 questions)</span></summary>
+<summary style="padding: 7px 10px; cursor: pointer; background: #EEF0F2; font-weight: 600">Identification <span class="m" style="font-weight: 400">(11 champs)</span></summary>
 <div style="overflow-x: auto">
 <table class="t" style="min-width: 820px">
 <thead><tr><th>Code</th><th>Question</th><th>Type</th><th>Réponse</th><th>Valeurs ou règle</th></tr></thead>
@@ -351,7 +352,8 @@ body{margin:0;background:#FFFFFF}
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">nom_prenom</td><td>Nom et prénom de l’étudiant</td><td>texte</td><td>modèle</td><td class="m">« Nom Prénom », rangé dans la table des étudiants</td></tr>
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">tuteur_academique</td><td>Tuteur académique (enseignant de l’école)</td><td>texte</td><td>modèle</td><td class="m">ajouté le 4 décembre, rangé dans la table des tuteurs</td></tr>
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">mention_type_stage</td><td>Mention de l’année ou du type de stage</td><td>texte</td><td>modèle</td><td class="m">recopiée de la couverture ou de l’introduction</td></tr>
-<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">type_stage</td><td>Type de stage</td><td>catégorie</td><td>calculé</td><td class="m">4A, 5A, alternance, inconnu ; d’après mention_type_stage</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">type_stage</td><td>Année d’études</td><td>catégorie</td><td>calculé</td><td class="m">4A, 5A, inconnu ; d’après mention_type_stage</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">alternance</td><td>Stage en alternance</td><td>catégorie</td><td>modèle</td><td class="m">oui, non, inconnu ; avec la phrase du rapport en preuve</td></tr>
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">date_debut</td><td>Date de début du stage</td><td>date</td><td>modèle</td><td class="m">AAAA-MM-JJ</td></tr>
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">date_fin</td><td>Date de fin du stage</td><td>date</td><td>modèle</td><td class="m">AAAA-MM-JJ</td></tr>
 <tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">duree_semaines</td><td>Durée du stage, en semaines</td><td>nombre</td><td>calculé</td><td class="m">à partir de date_debut et date_fin</td></tr>
@@ -362,14 +364,14 @@ body{margin:0;background:#FFFFFF}
 </table>
 </div>
 </details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Structure <span class="m">(10 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Organisation <span class="m">(6 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Métier <span class="m">(7 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Travail <span class="m">(13 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Technique <span class="m">(9 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Recherche <span class="m">(6 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Résultats <span class="m">(6 questions)</span></summary></details>
-<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Compétences <span class="m">(6 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Structure <span class="m">(10 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Organisation <span class="m">(6 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Métier <span class="m">(7 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Travail <span class="m">(13 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Technique <span class="m">(13 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Recherche <span class="m">(6 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Résultats <span class="m">(7 champs)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Compétences <span class="m">(6 champs)</span></summary></details>
 </div>
 </main>
 <footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
@@ -406,7 +408,7 @@ body{margin:0;background:#FFFFFF}
 <legend style="font-weight: 600; padding: 0 6px">Lecture des rapports</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-ctx" style="flex: 0 0 230px; padding-top: 6px">Taille du contexte</label><div style="flex: 1 1 320px"><select id="reglages-ctx"><option>Automatique (32 768, ou 65 536 si le rapport ne tient pas)</option><option>Toujours 65 536</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Le mode automatique est celui des essais sur les 114 rapports.</div></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><div style="flex: 0 0 230px"></div><label style="flex: 1 1 320px"><input type="checkbox" checked> Au-delà de 65 536 tokens, chercher les passages utiles (RAG)</label></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-li" style="flex: 0 0 230px; padding-top: 6px">Liste de questions</label><div style="flex: 1 1 320px"><select id="reglages-li"><option>v3 (73 questions, 9 thèmes)</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Utilisée pour les nouveaux rapports.</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-li" style="flex: 0 0 230px; padding-top: 6px">Liste de questions</label><div style="flex: 1 1 320px"><select id="reglages-li"><option>v3.1 (69 questions, 9 thèmes)</option><option>v3</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Utilisée pour les nouveaux rapports.</div></div></div>
 </fieldset>
 <fieldset class="box" style="margin: 0; padding: 4px 14px 10px">
 <legend style="font-weight: 600; padding: 0 6px">Analyse</legend>
@@ -427,7 +429,7 @@ body{margin:0;background:#FFFFFF}
 </div>
 <nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
-<a href="#rapports" >Rapports</a>
+<a href="#rapports">Rapports</a>
 <a href="#tableau">Tableau</a>
 <a href="#questions">Questions</a>
 <a href="#reglages">Réglages</a>
