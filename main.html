@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRI – Maquette des écrans</title>
+<style>
+body{margin:0;background:#FFFFFF}
+.ecran{display:none}.ecran.actif{display:block}
+#rapports a{color:#1F5A8C}
+#rapports a:hover{color:#123A5C}
+#rapports .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#rapports .menu a:hover{background:#E3E7EB}
+#rapports .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#rapports .t{border-collapse:collapse;width:100%}
+#rapports .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#rapports .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#rapports .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#rapports .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#rapports .b:hover{background:#E6E8EA;color:#1E2328}
+#rapports .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#rapports .box{border:1px solid #CDD2D7;border-radius:3px}
+#rapports .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#rapports input[type=text],#rapports input[type=search],#rapports select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#rapports .ok{color:#1D6B3A}
+#rapports .cours{color:#1F5A8C}
+#rapports .att{color:#5C6670}
+#rapports .err{color:#A1261A}
+#rapports .m{color:#5C6670}
+#fiche a{color:#1F5A8C}
+#fiche a:hover{color:#123A5C}
+#fiche .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#fiche .menu a:hover{background:#E3E7EB}
+#fiche .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#fiche .t{border-collapse:collapse;width:100%}
+#fiche .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#fiche .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#fiche .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#fiche .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#fiche .b:hover{background:#E6E8EA;color:#1E2328}
+#fiche .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#fiche .box{border:1px solid #CDD2D7;border-radius:3px}
+#fiche .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#fiche input[type=text],#fiche input[type=search],#fiche select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#fiche .ok{color:#1D6B3A}
+#fiche .cours{color:#1F5A8C}
+#fiche .att{color:#5C6670}
+#fiche .err{color:#A1261A}
+#fiche .m{color:#5C6670}
+#tableau a{color:#1F5A8C}
+#tableau a:hover{color:#123A5C}
+#tableau .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#tableau .menu a:hover{background:#E3E7EB}
+#tableau .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#tableau .t{border-collapse:collapse;width:100%}
+#tableau .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#tableau .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#tableau .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#tableau .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#tableau .b:hover{background:#E6E8EA;color:#1E2328}
+#tableau .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#tableau .box{border:1px solid #CDD2D7;border-radius:3px}
+#tableau .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#tableau input[type=text],#tableau input[type=search],#tableau select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#tableau .ok{color:#1D6B3A}
+#tableau .cours{color:#1F5A8C}
+#tableau .att{color:#5C6670}
+#tableau .err{color:#A1261A}
+#tableau .m{color:#5C6670}
+#questions a{color:#1F5A8C}
+#questions a:hover{color:#123A5C}
+#questions .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#questions .menu a:hover{background:#E3E7EB}
+#questions .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#questions .t{border-collapse:collapse;width:100%}
+#questions .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#questions .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#questions .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#questions .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#questions .b:hover{background:#E6E8EA;color:#1E2328}
+#questions .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#questions .box{border:1px solid #CDD2D7;border-radius:3px}
+#questions .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#questions input[type=text],#questions input[type=search],#questions select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#questions .ok{color:#1D6B3A}
+#questions .cours{color:#1F5A8C}
+#questions .att{color:#5C6670}
+#questions .err{color:#A1261A}
+#questions .m{color:#5C6670}
+#reglages a{color:#1F5A8C}
+#reglages a:hover{color:#123A5C}
+#reglages .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#reglages .menu a:hover{background:#E3E7EB}
+#reglages .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#reglages .t{border-collapse:collapse;width:100%}
+#reglages .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#reglages .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#reglages .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#reglages .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#reglages .b:hover{background:#E6E8EA;color:#1E2328}
+#reglages .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#reglages .box{border:1px solid #CDD2D7;border-radius:3px}
+#reglages .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#reglages input[type=text],#reglages input[type=search],#reglages select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#reglages .ok{color:#1D6B3A}
+#reglages .cours{color:#1F5A8C}
+#reglages .att{color:#5C6670}
+#reglages .err{color:#A1261A}
+#reglages .m{color:#5C6670}
+#analyse a{color:#1F5A8C}
+#analyse a:hover{color:#123A5C}
+#analyse .menu a{display:inline-block;padding:9px 14px;color:#2A2F35;text-decoration:none;border-bottom:3px solid transparent}
+#analyse .menu a:hover{background:#E3E7EB}
+#analyse .menu a.on{border-bottom-color:#2B5D8A;font-weight:600;background:#FFFFFF}
+#analyse .t{border-collapse:collapse;width:100%}
+#analyse .t th{background:#EEF0F2;text-align:left;font-weight:600;font-size:12.5px;color:#2A2F35;padding:7px 10px;border:1px solid #CDD2D7;white-space:nowrap}
+#analyse .t td{padding:7px 10px;border:1px solid #DDE1E5;font-size:13.5px;vertical-align:top}
+#analyse .t tbody tr:nth-child(even) td{background:#F8F9FA}
+#analyse .b{display:inline-block;height:32px;line-height:30px;padding:0 12px;border:1px solid #8A939C;background:#F3F4F5;color:#1E2328;border-radius:3px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+#analyse .b:hover{background:#E6E8EA;color:#1E2328}
+#analyse .b.p{background:#2B5D8A;border-color:#234D73;color:#FFFFFF}
+#analyse .box{border:1px solid #CDD2D7;border-radius:3px}
+#analyse .box>h2{margin:0;padding:8px 12px;background:#EEF0F2;border-bottom:1px solid #CDD2D7;font-size:14px}
+#analyse input[type=text],#rapports input[type=search],#rapports select{height:32px;padding:0 8px;border:1px solid #9AA3AC;border-radius:2px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#1E2328;box-sizing:border-box}
+#analyse .ok{color:#1D6B3A}
+#analyse .cours{color:#1F5A8C}
+#analyse .att{color:#5C6670}
+#analyse .err{color:#A1261A}
+#analyse .m{color:#5C6670}
+</style>
+</head>
+<body>
+<div class="ecran" id="rapports" data-titre="Rapports">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports" class="on">Rapports</a>
+<a href="#tableau">Tableau</a>
+<a href="#questions">Questions</a>
+<a href="#reglages">Réglages</a>
+<a href="#analyse">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h1 style="margin: 0 0 4px; font-size: 20px">Rapports</h1>
+<p class="m" style="margin: 0">Les rapports envoyés sont traités un par un, dans l’ordre d’arrivée. Le traitement continue si vous fermez la page.</p>
+</div>
+<section class="box">
+<h2>Ajouter des rapports</h2>
+<div style="padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<label for="rapports-pdfs" style="font-weight: 600">Fichiers PDF :</label>
+<input id="rapports-pdfs" type="file" accept="application/pdf" multiple style="font: inherit; font-size: 13px">
+<button type="button" class="b p">Envoyer</button>
+<span class="m" style="font-size: 12.5px; flex-basis: 100%">Plusieurs fichiers possibles. Un fichier déjà envoyé (même contenu) est ignoré.</span>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div><strong>8 rapports</strong> : 5 terminés, 1 en cours, 1 en attente, 1 en erreur, 0 sans texte.</div>
+<div class="m" style="font-size: 12.5px">Mise à jour automatique toutes les 10 secondes</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 860px">
+<thead><tr><th>Fichier</th><th>Étudiant</th><th>Tuteur académique</th><th>État</th><th>Avancement</th><th>Envoyé le</th><th></th></tr></thead>
+<tbody>
+<tr><td>Rapport_6.pdf</td><td>Étudiant Fictif 6</td><td><span class="m">–</span></td><td><span class="cours">En cours</span></td><td><div style="width: 110px; height: 6px; border: 1px solid #B8C0C8; background: #FFFFFF; margin-bottom: 4px"><div style="width: 56%; height: 6px; background: #2B5D8A"></div></div><span class="m">5/9 – travail</span></td><td>05/12/2026 14:02</td><td></td></tr>
+<tr><td>Rapport_7.pdf</td><td><span class="m">–</span></td><td><span class="m">–</span></td><td><span class="att">En attente</span></td><td><span class="m">1er dans la file</span></td><td>05/12/2026 14:03</td><td></td></tr>
+<tr><td>Rapport_1.pdf</td><td>Étudiant Fictif 1</td><td>Tuteur Fictif A</td><td><span class="ok">Terminé</span></td><td><span class="m">9/9 – 2 min 05</span></td><td>05/12/2026 13:52</td><td><a href="#fiche">Fiche</a></td></tr>
+<tr><td>Rapport_2.pdf</td><td>Étudiant Fictif 2</td><td>Tuteur Fictif B</td><td><span class="ok">Terminé</span></td><td><span class="m">9/9 – 1 min 48</span></td><td>05/12/2026 13:52</td><td><a href="#fiche">Fiche</a></td></tr>
+<tr><td>Rapport_3.pdf</td><td>Étudiant Fictif 3</td><td>Tuteur Fictif A</td><td><span class="ok">Terminé</span></td><td><span class="m">9/9 – 2 min 12</span></td><td>05/12/2026 13:51</td><td><a href="#fiche">Fiche</a></td></tr>
+<tr><td>Rapport_8.pdf</td><td><span class="m">–</span></td><td><span class="m">–</span></td><td><span class="err" style="font-weight: 600">Erreur</span></td><td><span class="err">Le serveur Ollama ne répond pas</span></td><td>05/12/2026 13:50</td><td><a href="#relancer">Relancer</a></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<div class="ecran" id="fiche" data-titre="Fiche">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports" class="on">Rapports</a>
+<a href="#tableau">Tableau</a>
+<a href="#questions">Questions</a>
+<a href="#reglages">Réglages</a>
+<a href="#analyse">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div class="m" style="font-size: 13px"><a href="#rapports">Rapports</a> &gt; Rapport_1.pdf</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 20px">Rapport_1.pdf</h1>
+<div style="display: flex; gap: 8px"><a href="#pdf" class="b">Ouvrir le PDF</a><button type="button" class="b">Relancer le traitement</button></div>
+</div>
+<table class="t" style="width: auto; min-width: 520px">
+<tbody>
+<tr><th>Étudiant</th><td>Étudiant Fictif 1</td><th>État</th><td><span class="ok">Terminé</span> le 05/12/2026 à 13:54</td></tr>
+<tr><th>Tuteur académique</th><td>Tuteur Fictif A</td><th>Liste de questions</th><td>v3</td></tr>
+<tr><th>Modèle</th><td>ministral-3:14b</td><th>Traitement</th><td>9 appels, 2 min 05</td></tr>
+</tbody>
+</table>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="box" style="flex: 1 1 190px; max-width: 220px">
+<h2>Thèmes</h2>
+<ul style="list-style: none; margin: 0; padding: 4px 0; font-size: 13.5px">
+<li style="background: #E3E7EB; font-weight: 600; padding: 6px 10px">Identification (10)</li>
+<li style="padding: 6px 10px"><a href="#structure">Structure</a> <span class="m">(10)</span></li>
+<li style="padding: 6px 10px"><a href="#organisation">Organisation</a> <span class="m">(6)</span></li>
+<li style="padding: 6px 10px"><a href="#métier">Métier</a> <span class="m">(7)</span></li>
+<li style="padding: 6px 10px"><a href="#travail">Travail</a> <span class="m">(13)</span></li>
+<li style="padding: 6px 10px"><a href="#technique">Technique</a> <span class="m">(9)</span></li>
+<li style="padding: 6px 10px"><a href="#recherche">Recherche</a> <span class="m">(6)</span></li>
+<li style="padding: 6px 10px"><a href="#résultats">Résultats</a> <span class="m">(6)</span></li>
+<li style="padding: 6px 10px"><a href="#compétences">Compétences</a> <span class="m">(6)</span></li>
+</ul>
+</section>
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px">Identification</h2>
+<div class="m" style="font-size: 12.5px">Origine : <em>modèle</em> = lu dans le rapport ; <em>calculé</em> = déduit par le code ; <em>corrigé</em> = modifié à la main.</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 640px">
+<thead><tr><th style="width: 150px">Question</th><th>Réponse</th><th>Origine</th><th>Page(s)</th><th></th></tr></thead>
+<tbody>
+<tr><td class="m">Nom et prénom</td><td>Étudiant Fictif 1</td><td>modèle</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Tuteur académique</td><td>Tuteur Fictif A</td><td>modèle</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Type de stage</td><td>5A <span class="m" style="font-size: 12.5px">(mention « stage de fin d’études »)</span></td><td>calculé</td><td class="m">1</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Dates du stage</td><td>du 13/04/2026 au 12/08/2026</td><td>modèle</td><td class="m">5</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m">Durée</td><td>17,3 semaines</td><td>calculé</td><td class="m">–</td><td><a href="#modifier">Modifier</a></td></tr>
+<tr><td style="background: #FFF8DC" class="m">Année universitaire</td><td style="background: #FFF8DC">2025-2026 <span class="m" style="font-size: 12.5px">(corrigé par Tuteur Fictif A le 05/12/2026 ; le modèle avait répondu 2026-2027)</span></td><td style="background: #FFF8DC"><strong>corrigé</strong></td><td style="background: #FFF8DC" class="m">1</td><td style="background: #FFF8DC"><a href="#modifier">Modifier</a></td></tr>
+<tr><td class="m" style="background: #EEF3F8">Titre du rapport</td><td colspan="4" style="background: #EEF3F8">
+<div class="m" style="font-size: 12.5px; margin-bottom: 6px">Réponse du modèle : [titre tel qu’écrit sur la couverture], p. 1</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="fiche-v" style="font-size: 13px">Nouvelle valeur :</label><input id="fiche-v" type="text" value="[titre corrigé]" style="width: 260px">
+<label for="fiche-mo" style="font-size: 13px">Motif :</label><input id="fiche-mo" type="text" placeholder="facultatif" style="width: 180px">
+<button type="button" class="b p">Enregistrer</button><button type="button" class="b">Annuler</button>
+</div>
+<div class="m" style="font-size: 12px; margin-top: 6px">L’ancienne valeur est conservée dans l’historique des corrections.</div>
+</td></tr>
+<tr><td class="m">Résumé</td><td>[3 phrases au plus : contexte, travail réalisé, résultat]</td><td>modèle</td><td class="m">2, 3</td><td><a href="#modifier">Modifier</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<div class="ecran" id="tableau" data-titre="Tableau">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports">Rapports</a>
+<a href="#tableau" class="on">Tableau</a>
+<a href="#questions">Questions</a>
+<a href="#reglages">Réglages</a>
+<a href="#analyse">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px">
+<div>
+<h1 style="margin: 0 0 4px; font-size: 20px">Tableau des rapports</h1>
+<p class="m" style="margin: 0">Une ligne par rapport. Cliquer sur un fichier ouvre sa fiche.</p>
+</div>
+<div style="text-align: right"><button type="button" class="b p">Exporter en CSV</button><div class="m" style="font-size: 12px; margin-top: 4px">toutes les questions, une colonne par question</div></div>
+</div>
+<section class="box">
+<h2>Filtres</h2>
+<div style="padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span><label for="tableau-f1" style="font-size: 13px">Année</label> <select id="tableau-f1"><option>Toutes</option><option>2025-2026</option></select></span>
+<span><label for="tableau-f2" style="font-size: 13px">Type</label> <select id="tableau-f2"><option>Tous</option><option>4A</option><option>5A</option><option>alternance</option></select></span>
+<span><label for="tableau-f3" style="font-size: 13px">Taille</label> <select id="tableau-f3"><option>Toutes</option><option>TPE/PME</option><option>ETI</option><option>grande entreprise</option></select></span>
+<span><label for="tableau-f4" style="font-size: 13px">Tuteur</label> <select id="tableau-f4"><option>Tous</option><option>Tuteur Fictif A</option><option>Tuteur Fictif B</option></select></span>
+<span><label for="tableau-f5" style="font-size: 13px">Recherche</label> <input id="tableau-f5" type="search" style="width: 180px"></span>
+<button type="button" class="b">Filtrer</button> <a href="#tableau">Réinitialiser</a>
+</div>
+</section>
+<div class="m" style="font-size: 12.5px">Colonnes affichées : 9 sur 73 (<a href="#colonnes">choisir</a>)</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th>Fichier</th><th>Étudiant</th><th>Tuteur académique</th><th>Type</th><th>Durée (sem.)</th><th>Entreprise</th><th>Taille</th><th>Secteur</th><th>Langage principal</th></tr></thead>
+<tbody>
+<tr><td><a href="#fiche">Rapport_1.pdf</a></td><td>Étudiant Fictif 1</td><td>Tuteur Fictif A</td><td>5A</td><td>17,3</td><td>Entreprise A</td><td>ETI</td><td>numérique et services informatiques</td><td>TypeScript</td></tr>
+<tr><td><a href="#fiche">Rapport_2.pdf</a></td><td>Étudiant Fictif 2</td><td>Tuteur Fictif B</td><td>5A</td><td>17,3</td><td>Entreprise B</td><td>TPE/PME</td><td>santé</td><td>Java</td></tr>
+<tr><td><a href="#fiche">Rapport_3.pdf</a></td><td>Étudiant Fictif 3</td><td>Tuteur Fictif A</td><td>5A</td><td>19,6</td><td>Entreprise C</td><td>TPE/PME</td><td>industrie</td><td>Python</td></tr>
+<tr><td><a href="#fiche">Rapport_4.pdf</a></td><td>Étudiant Fictif 4</td><td>Tuteur Fictif B</td><td>5A</td><td>17,3</td><td>Entreprise D</td><td>grande entreprise</td><td>finance, banque, assurance</td><td>PHP</td></tr>
+<tr><td><a href="#fiche">Rapport_5.pdf</a></td><td>Étudiant Fictif 5</td><td>Tuteur Fictif A</td><td>5A</td><td>19,6</td><td>Entreprise E</td><td>TPE/PME</td><td>énergie</td><td>C#</td></tr>
+</tbody>
+</table>
+</div>
+<div class="m" style="font-size: 12.5px">5 rapports. Une case vide signifie que l’information n’est pas dans le rapport.</div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<div class="ecran" id="questions" data-titre="Questions">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports">Rapports</a>
+<a href="#tableau">Tableau</a>
+<a href="#questions" class="on">Questions</a>
+<a href="#reglages">Réglages</a>
+<a href="#analyse">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h1 style="margin: 0 0 4px; font-size: 20px">Liste de questions</h1>
+<p class="m" style="margin: 0">Questions posées au modèle, regroupées par thème (un appel au modèle par thème). Une nouvelle version ne change pas les réponses déjà obtenues ; les rapports peuvent ensuite être relancés avec elle.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 12px; background: #F8F9FA; border: 1px solid #DDE1E5">
+<div>Version en usage : <strong>v3</strong> (73 questions, 9 thèmes) – <span style="color: #8A5300">pas encore validée</span></div>
+<div style="flex: 1"></div>
+<label for="questions-ver" style="font-size: 13px">Version</label> <select id="questions-ver"><option>v3</option></select>
+<button type="button" class="b">Nouvelle version…</button>
+</div>
+<div>
+<details open style="border: 1px solid #CDD2D7">
+<summary style="padding: 7px 10px; cursor: pointer; background: #EEF0F2; font-weight: 600">Identification <span class="m" style="font-weight: 400">(10 questions)</span></summary>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th>Code</th><th>Question</th><th>Type</th><th>Réponse</th><th>Valeurs ou règle</th></tr></thead>
+<tbody>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">nom_prenom</td><td>Nom et prénom de l’étudiant</td><td>texte</td><td>modèle</td><td class="m">« Nom Prénom », rangé dans la table des étudiants</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">tuteur_academique</td><td>Tuteur académique (enseignant de l’école)</td><td>texte</td><td>modèle</td><td class="m">ajouté le 4 décembre, rangé dans la table des tuteurs</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">mention_type_stage</td><td>Mention de l’année ou du type de stage</td><td>texte</td><td>modèle</td><td class="m">recopiée de la couverture ou de l’introduction</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">type_stage</td><td>Type de stage</td><td>catégorie</td><td>calculé</td><td class="m">4A, 5A, alternance, inconnu ; d’après mention_type_stage</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">date_debut</td><td>Date de début du stage</td><td>date</td><td>modèle</td><td class="m">AAAA-MM-JJ</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">date_fin</td><td>Date de fin du stage</td><td>date</td><td>modèle</td><td class="m">AAAA-MM-JJ</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">duree_semaines</td><td>Durée du stage, en semaines</td><td>nombre</td><td>calculé</td><td class="m">à partir de date_debut et date_fin</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">annee_universitaire</td><td>Année universitaire du stage</td><td>texte</td><td>modèle</td><td class="m">AAAA-AAAA</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">titre</td><td>Titre du rapport</td><td>texte</td><td>modèle</td><td class="m">tel qu’écrit sur la couverture</td></tr>
+<tr><td style="font-family: Consolas, 'Courier New', monospace; font-size: 12.5px">resume</td><td>Résumé du rapport</td><td>texte</td><td>modèle</td><td class="m">3 phrases au plus</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Structure <span class="m">(10 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Organisation <span class="m">(6 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Métier <span class="m">(7 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Travail <span class="m">(13 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Technique <span class="m">(9 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Recherche <span class="m">(6 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Résultats <span class="m">(6 questions)</span></summary></details>
+<details style="border: 1px solid #CDD2D7; border-top: 0"><summary style="padding: 7px 10px; cursor: pointer">Compétences <span class="m">(6 questions)</span></summary></details>
+</div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<div class="ecran" id="reglages" data-titre="Réglages">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports">Rapports</a>
+<a href="#tableau">Tableau</a>
+<a href="#questions">Questions</a>
+<a href="#reglages" class="on">Réglages</a>
+<a href="#analyse">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h1 style="margin: 0 0 4px; font-size: 20px">Réglages</h1>
+<p class="m" style="margin: 0">S’appliquent aux rapports traités ensuite ; les réponses déjà obtenues ne changent pas.</p>
+</div>
+<fieldset class="box" style="margin: 0; padding: 4px 14px 10px">
+<legend style="font-weight: 600; padding: 0 6px">Modèle</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-ol" style="flex: 0 0 230px; padding-top: 6px">Adresse du serveur Ollama</label><div style="flex: 1 1 320px"><input id="reglages-ol" type="text" value="http://dockergpu1.pedagogie.sandbox.univ-tours.fr:11434" style="width: 100%; max-width: 460px"> <button type="button" class="b" style="margin-top: 6px">Tester</button> <span class="ok" style="font-size: 13px">connexion OK, modèle trouvé</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-mo" style="flex: 0 0 230px; padding-top: 6px">Modèle</label><div style="flex: 1 1 320px"><select id="reglages-mo"><option>ministral-3:14b-instruct-2512-q4_K_M</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Liste des modèles installés sur le serveur Ollama.</div></div></div>
+</fieldset>
+<fieldset class="box" style="margin: 0; padding: 4px 14px 10px">
+<legend style="font-weight: 600; padding: 0 6px">Lecture des rapports</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-ctx" style="flex: 0 0 230px; padding-top: 6px">Taille du contexte</label><div style="flex: 1 1 320px"><select id="reglages-ctx"><option>Automatique (32 768, ou 65 536 si le rapport ne tient pas)</option><option>Toujours 65 536</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Le mode automatique est celui des essais sur les 114 rapports.</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><div style="flex: 0 0 230px"></div><label style="flex: 1 1 320px"><input type="checkbox" checked> Au-delà de 65 536 tokens, chercher les passages utiles (RAG)</label></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-li" style="flex: 0 0 230px; padding-top: 6px">Liste de questions</label><div style="flex: 1 1 320px"><select id="reglages-li"><option>v3 (73 questions, 9 thèmes)</option></select><div class="m" style="font-size: 12px; margin-top: 3px">Utilisée pour les nouveaux rapports.</div></div></div>
+</fieldset>
+<fieldset class="box" style="margin: 0; padding: 4px 14px 10px">
+<legend style="font-weight: 600; padding: 0 6px">Analyse</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0"><label for="reglages-ss" style="flex: 0 0 230px; padding-top: 6px">Adresse d’Apache Superset</label><div style="flex: 1 1 320px"><input id="reglages-ss" type="text" value="http://[adresse du serveur]:8088" style="width: 100%; max-width: 460px"><div class="m" style="font-size: 12px; margin-top: 3px">Ouverte par le lien « Analyse (Superset) » du menu.</div></div></div>
+</fieldset>
+<div style="display: flex; gap: 8px"><button type="button" class="b p">Enregistrer</button><button type="button" class="b">Annuler</button></div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<div class="ecran" id="analyse" data-titre="Analyse">
+<div style="min-height: 100vh; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #1E2328; display: flex; flex-direction: column">
+<div style="background: #2B3A4A; color: #FFFFFF">
+<div style="max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">PRI · Analyse des rapports de stage</div>
+<div style="font-size: 12px; color: #C9D2DB">Polytech Tours · Département informatique</div>
+</div>
+</div>
+<nav class="menu" style="background: #F0F2F4; border-bottom: 1px solid #CDD2D7">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; font-size: 14px">
+<a href="#rapports" >Rapports</a>
+<a href="#tableau">Tableau</a>
+<a href="#questions">Questions</a>
+<a href="#reglages">Réglages</a>
+<a href="#analyse" class="on">Analyse (Superset)</a>
+</div>
+</nav>
+<main style="flex: 1; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h1 style="margin: 0 0 4px; font-size: 20px">Analyse (Superset)</h1>
+<p style="margin: 0; max-width: 680px; line-height: 1.5">Dans l’application, ce lien ouvre Apache Superset dans un nouvel onglet (port 8088). On y choisit un champ, puis un type de graphique, sans écrire de code : tailles d’entreprise, langages les plus cités, durée des stages, rapports par tuteur académique.</p>
+<p class="m" style="margin: 8px 0 0">Superset n’est pas reproduit dans cette maquette. <a href="#rapports">Retour aux rapports</a></p>
+</div>
+</main>
+<footer style="width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 10px 20px 18px; border-top: 1px solid #DDE1E5; font-size: 12px; color: #5C6670">Projet PRI 2026-2027 · maquette de l’application, données d’exemple</footer>
+</div>
+</div>
+<script>
+(function () {
+  var ids = ['rapports', 'fiche', 'tableau', 'questions', 'reglages', 'analyse'];
+  function montrer() {
+    var h = location.hash.slice(1);
+    if (ids.indexOf(h) < 0) {
+      if (document.querySelector('.ecran.actif')) return;
+      h = 'rapports';
+    }
+    document.querySelectorAll('.ecran').forEach(function (e) { e.classList.toggle('actif', e.id === h); });
+    document.title = 'PRI – ' + document.getElementById(h).dataset.titre;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', montrer);
+  // Les liens internes d'un écran (thèmes, PDF, Modifier…) ne changent pas d'écran.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href^="#"]');
+    if (a && ids.indexOf(a.getAttribute('href').slice(1)) < 0) ev.preventDefault();
+  });
+  montrer();
+})();
+</script>
+</body>
+</html>
